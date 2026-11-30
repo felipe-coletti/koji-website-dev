@@ -16,7 +16,8 @@ python3 -m http.server -d site         # to look at it, on http://localhost:8000
 ```
 
 The generator stops with an error if a link of the site leads to a page or a heading that is not
-there.
+there. It also writes `sitemap.xml`, the addresses of every page (on https://koji-lang.dev/), and
+`robots.txt`, which tells search engines where it is.
 
 ## What is where
 

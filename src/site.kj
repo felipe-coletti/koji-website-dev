@@ -14,6 +14,8 @@ import { render } from 'markdown.kj'
 import { escape } from 'text.kj'
 
 immut repository = 'https://github.com/koji-language/koji'
+// Where the site is published (GitHub Pages, on the domain of Koji).
+immut siteUrl = 'https://koji-lang.dev/'
 
 // An entry of the navigation of the documentation: a page of doc/ (`file.md`,
 // `standard-library/json.md`), at level 0, or at level 1 under the entry before it.
@@ -340,6 +342,39 @@ function idsOf(html: string): Set[string] {
 
 // The links of a page to the site itself (`href="..."` that are not addresses of other sites) that
 // lead nowhere: to a page that is not written, or to an id it does not have.
+// The address of a page of the site at `output`: a page `index.html` by its directory (`docs/`), as
+// GitHub Pages serves it.
+function addressOf(output: string): string {
+    if (output == 'index.html') { return siteUrl }
+
+    if (output.endsWith('/index.html')) { return siteUrl + output[0..output.length() - 10] }
+
+    return siteUrl + output
+}
+
+// The sitemap of the pages (sitemaps.org), which search engines read: their addresses, in order.
+function sitemapOf(written: Written[]): string {
+    mut addresses: string[] = []
+
+    for page in written {
+        addresses.push(addressOf(page.path))
+    }
+
+    addresses.sort()
+    mut text = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+
+    for address in addresses {
+        text += `  <url><loc>${escape(address)}</loc></url>\n`
+    }
+
+    return text + '</urlset>\n'
+}
+
+// robots.txt: every page may be read, and where the sitemap is.
+function robots(): string {
+    return `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`
+}
+
 function brokenLinks(written: Written[], files: Set[string]): string[] {
     mut ids: Map[string, Set[string]] = [:]
 
@@ -457,6 +492,12 @@ for name in staticFiles('static', '') {
     copyFile(path.join('static', name), path.join(out, name))
     files.add(name)
 }
+
+// For the search engines: the sitemap of the pages, and robots.txt, which says where it is.
+writeFile(path.join(out, 'sitemap.xml'), sitemapOf(written))
+writeFile(path.join(out, 'robots.txt'), robots())
+files.add('sitemap.xml')
+files.add('robots.txt')
 
 immut broken = brokenLinks(written, files)
 
