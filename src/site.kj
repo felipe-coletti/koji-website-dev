@@ -450,6 +450,7 @@ for page in pages {
         'contents': if (contents == '') { '' } else { `<p class="contents-title">On this page</p>\n<ul>\n${contents}</ul>\n` },
         'pager': pager(entries, page, root),
         'edit': `<a href="${repository}/edit/main/doc/${page}">Edit this page on GitHub</a>`,
+        'url': addressOf(output),
     ]
     written.push({ path: output, html: fill(layout, values, document.html) })
 }
@@ -471,6 +472,7 @@ for name in listOf('pages') {
         'contents': '',
         'pager': '',
         'edit': '',
+        'url': addressOf(output),
     ]
     written.push({ path: output, html: fill(layout, values, document.html) })
 }
@@ -478,7 +480,7 @@ for name in listOf('pages') {
 // The home page: the example highlighted.
 immut home = readFile('templates/home.html')
 immut example = highlight(readFile('pages/example.kj').trim())
-immut homeValues = ['root': '', 'version': version, 'release': release, 'header': header('', 'home')]
+immut homeValues = ['root': '', 'version': version, 'release': release, 'header': header('', 'home'), 'url': siteUrl]
 written.push({ path: 'index.html', html: fill(home, homeValues, example) })
 
 mut files: Set[string] = Set.from([])
