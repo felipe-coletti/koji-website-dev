@@ -48,8 +48,9 @@ jobs:
         with:
           path: site
 
+  # Only the repository of the site publishes it: a fork builds and tests it, and stops there.
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.repository == 'koji-language/koji-website' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
