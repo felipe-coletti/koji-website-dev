@@ -28,7 +28,7 @@ there. It also writes `sitemap.xml`, the addresses of every page (on https://koj
 | `src/highlight.kj` | The colors of the code of Koji. |
 | `templates/` | The HTML of the pages: `page.html` for the documentation and the other pages, `home.html` for the home page. |
 | `pages/` | The pages of the site in Markdown (`{{version}}` is the version of Koji), and the example of the home page. |
-| `static/` | The files copied as they are: the style, the icon, and the logo in all its versions (`static/brand/`, published at `brand/`). |
+| `static/` | The files copied as they are: the style, the icon (`favicon.svg`) and the image of shared links (`social.png`, 1200×630). |
 
 The documentation itself is in the repository of Koji: to change it, change `doc/` there. The navigation
 of the documentation is that of `doc/README.md`.
