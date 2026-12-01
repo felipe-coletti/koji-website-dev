@@ -1,11 +1,11 @@
 # Builds the site with the last release of Koji (its compiler, and the documentation of its tag), and
-# publishes it with GitHub Pages. It runs for each push to main, and every day, so that a new release
-# of Koji is on the site by the next day (or at once: Actions, Pages, Run workflow).
+# publishes it with GitHub Pages. It publishes for each push to main, and every day, so that a new
+# release of Koji is on the site by the next day (or at once: Actions, Pages, Run workflow). Pushes to
+# other branches, as to the dev of a fork, and pull requests are built and tested only.
 name: Pages
 
 on:
   push:
-    branches: [main]
   pull_request:
   schedule:
     - cron: '17 3 * * *'
@@ -44,13 +44,14 @@ jobs:
         run: kojic run src/site.kj "$RUNNER_TEMP/koji" site
 
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request'
+        if: github.repository == 'koji-language/koji-website' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site
 
-  # Only the repository of the site publishes it: a fork builds and tests it, and stops there.
+  # Only the main of the repository of the site is published: a fork, another branch or a pull
+  # request is built and tested, and stops there.
   deploy:
-    if: github.repository == 'koji-language/koji-website' && github.event_name != 'pull_request'
+    if: github.repository == 'koji-language/koji-website' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
