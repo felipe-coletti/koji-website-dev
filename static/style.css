@@ -570,6 +570,11 @@ body.page .edit {
     .contents {
         display: none;
     }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 760px;
+    }
 }
 
 @media (max-width: 860px) {
