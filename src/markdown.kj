@@ -205,13 +205,11 @@ function cells(row: string): string[] {
 }
 
 function table(rows: string[], link: (string) => string): string {
-    mut aligns: string[] = []
-
-    for cell in cells(rows[1]) {
+    immut aligns = cells(rows[1]).map((cell) => {
         immut left = cell.startsWith(':')
         immut right = cell.endsWith(':')
-        aligns.push(if (left and right) { 'center' } else { if (right) { 'right' } else { if (left) { 'left' } else { '' } } })
-    }
+        return if (left and right) { 'center' } else { if (right) { 'right' } else { if (left) { 'left' } else { '' } } }
+    })
 
     function row(cellsOf: string[], tag: string): string {
         mut html = '<tr>'
