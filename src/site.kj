@@ -312,7 +312,7 @@ function header(root: string, active: string): string {
         return `<a href="${href}"${mark}>${name}</a>`
     }
 
-    return item(root + 'docs/index.html', 'Docs', 'docs') + item(root + 'download.html', 'Download', 'download') + `<a href="${repository}">GitHub</a>`
+    return item(root + 'docs/index.html', 'Docs', 'docs') + item(root + 'download.html', 'Download', 'download') + item(root + 'playground.html', 'Playground', 'playground') + `<a href="${repository}">GitHub</a>`
 }
 
 function pager(entries: Entry[], current: string, root: string): string {
