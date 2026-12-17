@@ -37,7 +37,7 @@ speaks the Language Server Protocol can use too.
 
 ## From the source
 
-Koji builds from its repository with nothing but `gzip` (PowerShell on Windows): the compiler builds itself from a seed of its own executables.
+Koji builds from its repository alone: the compiler builds itself from a seed of its own executables.
 
 ```sh
 git clone https://github.com/koji-language/koji
