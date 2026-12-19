@@ -1,6 +1,6 @@
-// The colors of the code of Koji in the pages: the text of a program as HTML, with each word,
-// string, number and comment in a span whose class says what it is (`k-keyword`, `k-string`, ...),
-// as the grammar of editors/textmate in the repository of Koji colors it.
+# The colors of the code of Koji in the pages: the text of a program as HTML, with each word,
+# string, number and comment in a span whose class says what it is (`k-keyword`, `k-string`, ...),
+# as the grammar of editors/textmate in the repository of Koji colors it.
 
 import { escape, part } from 'text.kj'
 
@@ -24,8 +24,8 @@ function continuesName(c: char): boolean {
     return startsName(c) or isDigit(c)
 }
 
-// Where the string that starts at `start` (with its quote) ends: after its closing quote, or at the
-// end of the line when it has none.
+# Where the string that starts at `start` (with its quote) ends: after its closing quote, or at the
+# end of the line when it has none.
 function stringEnd(chars: char[], start: int): int {
     immut quote = chars[start]
     mut i = start + 1
@@ -46,8 +46,8 @@ function stringEnd(chars: char[], start: int): int {
     return chars.length()
 }
 
-// Adds to `html` the template (`...`) that starts at `start`: its text as strings, and the code of
-// each `${...}` colored as code. Returns where the template ends.
+# Adds to `html` the template (`...`) that starts at `start`: its text as strings, and the code of
+# each `${...}` colored as code. Returns where the template ends.
 function template(chars: char[], start: int, mut html: string): int {
     mut i = start + 1
     mut begin = start
@@ -65,7 +65,7 @@ function template(chars: char[], start: int, mut html: string): int {
 
         if (chars[i] == '$' and i + 1 < chars.length() and chars[i + 1] == '{') {
             html += span('string', part(chars, begin, i))
-            // The code, to the brace that closes it.
+            # The code, to the brace that closes it.
             mut depth = 1
             mut end = i + 2
 
@@ -94,18 +94,18 @@ function template(chars: char[], start: int, mut html: string): int {
     return chars.length()
 }
 
-// The code of Koji `code` as HTML, colored.
+# The code of Koji `code` as HTML, colored.
 export function highlight(code: string): string {
     immut chars = code.chars()
     mut html = ''
     mut i = 0
-    // Whether only spaces come before `i` on its line (`test` is a word only at the start of one).
+    # Whether only spaces come before `i` on its line (`test` is a word only at the start of one).
     mut lineStart = true
 
     while (i < chars.length()) {
         immut c = chars[i]
 
-        if (c == '/' and i + 1 < chars.length() and chars[i + 1] == '/') {
+        if (c == '#') {
             mut end = i
 
             while (end < chars.length() and chars[end] != '\n') {
@@ -134,7 +134,7 @@ export function highlight(code: string): string {
         if (isDigit(c)) {
             mut end = i + 1
 
-            // Digits, letters (0x1F, 1e9) and a point followed by a digit (not `..` of a range).
+            # Digits, letters (0x1F, 1e9) and a point followed by a digit (not `..` of a range).
             while (end < chars.length() and (continuesName(chars[end]) or (chars[end] == '.' and end + 1 < chars.length() and isDigit(chars[end + 1])))) {
                 end += 1
             }
@@ -195,7 +195,7 @@ test 'words' {
 }
 
 test 'strings and comments' {
-    assert(highlight('x = \'a < b\' // it\'s') == 'x = <span class="k-string">\'a &lt; b\'</span> <span class="k-comment">// it\'s</span>')
+    assert(highlight('x = \'a < b\' # it\'s') == 'x = <span class="k-string">\'a &lt; b\'</span> <span class="k-comment"># it\'s</span>')
     assert(highlight('\'it\\\'s\'') == '<span class="k-string">\'it\\\'s\'</span>')
 }
 

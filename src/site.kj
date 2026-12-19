@@ -1,10 +1,10 @@
-// Writes the website of Koji: its own pages (templates/, pages/, static/), and the documentation of
-// a version of Koji (doc/ in its repository) as HTML, with the navigation of doc/README.md.
-//
-//     kojic run src/site.kj <a checkout of the repository of Koji> <the directory to write>
-//
-// Every link of the pages written is then checked: a link to a page or to a heading that is not
-// there stops it, with the links that are broken (the site is not published with them).
+# Writes the website of Koji: its own pages (templates/, pages/, static/), and the documentation of
+# a version of Koji (doc/ in its repository) as HTML, with the navigation of doc/README.md.
+#
+#     kojic run src/site.kj <a checkout of the repository of Koji> <the directory to write>
+#
+# Every link of the pages written is then checked: a link to a page or to a heading that is not
+# there stops it, with the links that are broken (the site is not published with them).
 
 import file
 import path
@@ -14,11 +14,11 @@ import { render } from 'markdown.kj'
 import { escape } from 'text.kj'
 
 immut repository = 'https://github.com/koji-language/koji'
-// Where the site is published (GitHub Pages, on the domain of Koji).
+# Where the site is published (GitHub Pages, on the domain of Koji).
 immut siteUrl = 'https://koji-lang.dev/'
 
-// An entry of the navigation of the documentation: a page of doc/ (`file.md`,
-// `standard-library/json.md`), at level 0, or at level 1 under the entry before it.
+# An entry of the navigation of the documentation: a page of doc/ (`file.md`,
+# `standard-library/json.md`), at level 0, or at level 1 under the entry before it.
 type Entry = {
     title: string
     page: string
@@ -30,7 +30,7 @@ type Section = {
     entries: Entry[]
 }
 
-// A page written: its path in the site, and its HTML.
+# A page written: its path in the site, and its HTML.
 type Written = {
     path: string
     html: string
@@ -71,7 +71,7 @@ function listOf(directory: string): string[] {
     }
 }
 
-// The files of `directory` and of the directories in it, by their paths in it, in order.
+# The files of `directory` and of the directories in it, by their paths in it, in order.
 function staticFiles(directory: string, prefix: string): string[] {
     mut found: string[] = []
 
@@ -90,7 +90,7 @@ function staticFiles(directory: string, prefix: string): string[] {
     return found
 }
 
-// A file copied as it is (an image too): its bytes.
+# A file copied as it is (an image too): its bytes.
 function copyFile(source: string, target: string) {
     immut bytes = match (file.open(source, file.Read)) {
         Ok(opened) => match (opened.readBytes()) {
@@ -117,8 +117,8 @@ function copyFile(source: string, target: string) {
     }
 }
 
-// The version of Koji whose documentation this is: that of the first section of its CHANGELOG.md
-// (`## 0.1.0 (preview)`).
+# The version of Koji whose documentation this is: that of the first section of its CHANGELOG.md
+# (`## 0.1.0 (preview)`).
 function versionOf(koji: string): string {
     for line in readFile(path.join(koji, 'CHANGELOG.md')).split('\n') {
         if (line.startsWith('## ')) { return line[3..].split(' ')[0] }
@@ -127,7 +127,7 @@ function versionOf(koji: string): string {
     panic(`${koji}/CHANGELOG.md names no version`)
 }
 
-// The pages of doc/ (Markdown), by their path in doc/, in order.
+# The pages of doc/ (Markdown), by their path in doc/, in order.
 function pagesOf(doc: string, directory: string): string[] {
     mut pages: string[] = []
     immut here = if (directory == '') { doc } else { path.join(doc, directory) }
@@ -146,7 +146,7 @@ function pagesOf(doc: string, directory: string): string[] {
     return pages
 }
 
-// The destination of the link `[text](destination)` of Markdown.
+# The destination of the link `[text](destination)` of Markdown.
 function destinationOf(line: string): string {
     immut start = match (line.indexOf('](')) {
         Some(at) => at + 2
@@ -165,9 +165,9 @@ function titleOf(line: string): string {
     return line[start..].split('](')[0]
 }
 
-// The navigation of the documentation: the sections (`### Basics`) of doc/README.md and the links of
-// each. The pages of the modules of the standard library (doc/standard-library/) go under the
-// page of the standard library, in order.
+# The navigation of the documentation: the sections (`### Basics`) of doc/README.md and the links of
+# each. The pages of the modules of the standard library (doc/standard-library/) go under the
+# page of the standard library, in order.
 function navigationOf(doc: string, pages: string[]): Section[] {
     mut sections: Section[] = []
 
@@ -195,8 +195,8 @@ function navigationOf(doc: string, pages: string[]): Section[] {
     return sections
 }
 
-// The path `target`, relative to the directory `directory` (both with `/`), as a path from where
-// `directory` is relative to: `..` and `.` resolved. It starts with `../` when it leaves it.
+# The path `target`, relative to the directory `directory` (both with `/`), as a path from where
+# `directory` is relative to: `..` and `.` resolved. It starts with `../` when it leaves it.
 function resolve(directory: string, target: string): string {
     mut parts: string[] = []
 
@@ -219,14 +219,14 @@ function directoryOf(page: string): string {
     return parts[0..parts.length() - 1].join('/')
 }
 
-// The path of the site of the page `page` of doc/.
+# The path of the site of the page `page` of doc/.
 function outputOf(page: string): string {
     immut name = if (page == 'README.md' or page.endsWith('/README.md')) { page[0..page.length() - 9] + 'index.md' } else { page }
     return `docs/${name[0..name.length() - 3]}.html`
 }
 
-// From a page of the site at `output`, the way back to the root of the site (`../` for each
-// directory).
+# From a page of the site at `output`, the way back to the root of the site (`../` for each
+# directory).
 function rootOf(output: string): string {
     mut root = ''
 
@@ -237,9 +237,9 @@ function rootOf(output: string): string {
     return root
 }
 
-// Where a link written in the page `page` of doc/ goes on the site: a page of doc/ to its page
-// here, anything else of the repository (CHANGELOG.md, a directory) to GitHub, in the version
-// `tag`.
+# Where a link written in the page `page` of doc/ goes on the site: a page of doc/ to its page
+# here, anything else of the repository (CHANGELOG.md, a directory) to GitHub, in the version
+# `tag`.
 function linkOf(page: string, destination: string, tag: string): string {
     if (destination.indexOf('://') is Some or destination.startsWith('mailto:') or destination.startsWith('#')) { return destination }
 
@@ -254,7 +254,7 @@ function linkOf(page: string, destination: string, tag: string): string {
         return `${repository}/${kind}/${tag}/${inRepository}${anchor}`
     }
 
-    // Relative still: from the page of `page` to that of `resolved`.
+    # Relative still: from the page of `page` to that of `resolved`.
     immut origin = outputOf(page)
     return rootOf(origin) + outputOf(resolved) + anchor
 }
@@ -294,8 +294,8 @@ function navigationHtml(sections: Section[], current: string, root: string): str
     return html
 }
 
-// The page `template` (templates/page.html) with the values of its `{{names}}`; `content` last, so
-// that text of a page that looks like `{{name}}` is left as it is.
+# The page `template` (templates/page.html) with the values of its `{{names}}`; `content` last, so
+# that text of a page that looks like `{{name}}` is left as it is.
 function fill(template: string, values: Map[string, string], content: string): string {
     mut html = template
 
@@ -329,7 +329,7 @@ function pager(entries: Entry[], current: string, root: string): string {
     return html
 }
 
-// The ids of the elements of a page (`id="..."`).
+# The ids of the elements of a page (`id="..."`).
 function idsOf(html: string): Set[string] {
     mut ids: Set[string] = Set.from([])
 
@@ -340,10 +340,10 @@ function idsOf(html: string): Set[string] {
     return ids
 }
 
-// The links of a page to the site itself (`href="..."` that are not addresses of other sites) that
-// lead nowhere: to a page that is not written, or to an id it does not have.
-// The address of a page of the site at `output`: a page `index.html` by its directory (`docs/`), as
-// GitHub Pages serves it.
+# The links of a page to the site itself (`href="..."` that are not addresses of other sites) that
+# lead nowhere: to a page that is not written, or to an id it does not have.
+# The address of a page of the site at `output`: a page `index.html` by its directory (`docs/`), as
+# GitHub Pages serves it.
 function addressOf(output: string): string {
     if (output == 'index.html') { return siteUrl }
 
@@ -352,7 +352,7 @@ function addressOf(output: string): string {
     return siteUrl + output
 }
 
-// The sitemap of the pages (sitemaps.org), which search engines read: their addresses, in order.
+# The sitemap of the pages (sitemaps.org), which search engines read: their addresses, in order.
 function sitemapOf(written: Written[]): string {
     mut addresses: string[] = []
 
@@ -370,7 +370,7 @@ function sitemapOf(written: Written[]): string {
     return text + '</urlset>\n'
 }
 
-// robots.txt: every page may be read, and where the sitemap is.
+# robots.txt: every page may be read, and where the sitemap is.
 function robots(): string {
     return `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`
 }
@@ -429,7 +429,7 @@ for section in sections {
 
 mut written: Written[] = []
 
-// The documentation.
+# The documentation.
 for page in pages {
     immut output = outputOf(page)
     immut root = rootOf(output)
@@ -455,7 +455,7 @@ for page in pages {
     written.push({ path: output, html: fill(layout, values, document.html) })
 }
 
-// The pages of the site, with the version in place of `{{version}}`.
+# The pages of the site, with the version in place of `{{version}}`.
 for name in listOf('pages') {
     if (not name.endsWith('.md')) { continue }
 
@@ -477,7 +477,7 @@ for name in listOf('pages') {
     written.push({ path: output, html: fill(layout, values, document.html) })
 }
 
-// The home page: the example highlighted.
+# The home page: the example highlighted.
 immut home = readFile('templates/home.html')
 immut example = highlight(readFile('pages/example.kj').trim())
 immut homeValues = ['root': '', 'version': version, 'release': release, 'header': header('', 'home'), 'url': siteUrl]
@@ -495,7 +495,7 @@ for name in staticFiles('static', '') {
     files.add(name)
 }
 
-// For the search engines: the sitemap of the pages, and robots.txt, which says where it is.
+# For the search engines: the sitemap of the pages, and robots.txt, which says where it is.
 writeFile(path.join(out, 'sitemap.xml'), sitemapOf(written))
 writeFile(path.join(out, 'robots.txt'), robots())
 files.add('sitemap.xml')
