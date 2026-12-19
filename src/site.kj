@@ -117,11 +117,13 @@ function copyFile(source: string, target: string) {
     }
 }
 
-# The version of Koji whose documentation this is: that of the first section of its CHANGELOG.md
-# (`## 0.1.0 (preview)`).
+# The version of Koji whose documentation this is: the first released
+# version in CHANGELOG.md (`## 0.1.0 (preview)`).
 function versionOf(koji: string): string {
     for line in readFile(path.join(koji, 'CHANGELOG.md')).split('\n') {
-        if (line.startsWith('## ')) { return line[3..].split(' ')[0] }
+        if (line.startsWith('## ') and not line.startsWith('## Unreleased')) {
+            return line[3..].split(' ')[0]
+        }
     }
 
     panic(`${koji}/CHANGELOG.md names no version`)
